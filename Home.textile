@@ -5,6 +5,7 @@ Bounce has the following tasks:
 * GitCheckout - makes a git checkout from a repo URL
 * GitTag - tags the current commit in a git checkout
 * Iis6WebSite - creates an IIS 6 website
+* Iis6AppPool - creates an IIS 6 app pool
 * Iis7WebSite - creates an IIS 7 website
 * MqmqQueue - creates an MSMQ Queue
 * NUnitTests - runs NUnit for Test DLLs
