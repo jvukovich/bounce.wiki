@@ -1,1 +1,12 @@
-Welcome to the bounce wiki!
+Bounce has the following tasks:
+* All - one task to depend on several other tasks
+* CleanDirectory - creates a new empty directory in which to place output files
+* Copy - makes a copy of a file or directory
+* GitCheckout - makes a git checkout from a repo URL
+* GitTag - tags the current commit in a git checkout
+* Iis6WebSite - creates an IIS 6 website
+* Iis7WebSite - creates an IIS 7 website
+* NUnitTests - runs NUnit for Test DLLs
+* VisualStudioSolution - builds a VisualStudio solution
+* WindowsService - creates a Windows Service on a given machine
+* ZipFile - creates a zip file from directory contents
