@@ -1,0 +1,1 @@
+Get the latest release from the [[downloads|http://github.com/refractalize/bounce/downloads]] page, extract, place `bounce.exe` in your `%PATH%`, and place the DLLs in your project references. Too easy?
