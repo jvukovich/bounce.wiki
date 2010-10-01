@@ -6,8 +6,8 @@ Bounce has the following tasks:
 * GitTag - tags the current commit in a git checkout
 * Iis6WebSite - creates an IIS 6 website
 * Iis7WebSite - creates an IIS 7 website
+* MqmqQueue - creates an MSMQ Queue
 * NUnitTests - runs NUnit for Test DLLs
 * VisualStudioSolution - builds a VisualStudio solution
 * WindowsService - creates a Windows Service on a given machine
 * ZipFile - creates a zip file from directory contents
-* MqmqQueue - creates an MSMQ Queue
