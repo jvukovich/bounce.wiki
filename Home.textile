@@ -1,5 +1,5 @@
 Bounce has the following tasks:
-* [[AllTask All]] - one task to depend on several other tasks
+* [[All|AllTask]] - one task to depend on several other tasks
 * CleanDirectory - creates a new empty directory in which to place output files
 * Copy - makes a copy of a file or directory
 * GitCheckout - makes a git checkout from a repo URL
