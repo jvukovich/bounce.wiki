@@ -1,6 +1,6 @@
 # All Task
 
-Can be used to create targets that are made up of several unrelated tasks.
+Can be used to create a virtual task that depends on several other tasks.
 
     var allTasks = new All (task1, task2);
 
