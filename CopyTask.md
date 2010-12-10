@@ -2,6 +2,8 @@ The copy task can be used to copy files or directories.
 
     var copiedDirectory = new Copy { FromPath = @"c:\from_path", ToPath = @"c:\to_path" };
 
+## Excludes and Includes
+
 It can be setup to exclude certain paths too:
 
     var copiedDirectory = new Copy {
