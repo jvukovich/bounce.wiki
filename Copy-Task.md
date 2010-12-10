@@ -28,4 +28,4 @@ This will exclude all .txt files, but include the one at `c:\from_path\subdir\no
 * `*` matches any number of characters, except `\` characters delimiting directories.
 * `**` matches any number of characters, including `\` characters delimiting directories.
 * `?` matches any one character, except `\` characters.
-* Any path with a trailing slash `\`, will match any subfiles or subdirectories.
+* A path with a trailing slash `\`, will match any subfiles or subdirectories.
