@@ -29,3 +29,10 @@ This will exclude all .txt files, but include the one at `c:\from_path\subdir\no
 * `**` matches any number of characters, including `\` characters delimiting directories.
 * `?` matches any one character, except `\` characters.
 * A path with a trailing slash `\`, will match any subfiles or subdirectories.
+
+## Depending on a Copy
+
+To have a task wait for the copy operation to complete, simply depend on the `ToPath` of the copy.
+
+    var copiedDirectory = new Copy { FromPath = @"c:\development\websites\mywebsite", ToPath = @"c:\websites\mywebsite" };
+    var webSite = new Iis6WebSite { Directory = copiedDirectory.ToPath, ... };
