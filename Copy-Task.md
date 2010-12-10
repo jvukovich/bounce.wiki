@@ -10,7 +10,9 @@ It can be setup to exclude certain paths too:
         Excludes = new [] {@"**\.svn\"}
     };
 
-This will exclude any .svn directories in c:\from_path, or any of its subdirectories. You can use the `Includes` to override the `Excludes`, for example:
+This will exclude any .svn directories in c:\from_path, or any of its subdirectories.
+
+You can use the `Includes` to override the `Excludes`, for example:
 
     var copiedDirectory = new Copy {
         FromPath = @"c:\from_path",
