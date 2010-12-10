@@ -1,3 +1,5 @@
+# Copy Task
+
 The copy task can be used to copy files or directories.
 
     var copiedDirectory = new Copy { FromPath = @"c:\from_path", ToPath = @"c:\to_path" };
