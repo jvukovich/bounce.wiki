@@ -22,3 +22,10 @@ You can use the `Includes` to override the `Excludes`, for example:
     };
 
 This will exclude all .txt files, but include the one at `c:\from_path\subdir\notes.txt`.
+
+`Includes` and `Excludes` are any number of glob patterns which follow these rules:
+
+* `*` matches any number of characters, except `\` characters delimiting directories.
+* `**` matches any number of characters, including `\` characters delimiting directories.
+* `?` matches any one character, except `\` characters.
+* Any path with a trailing slash `\`, will match any subfiles or subdirectories.
