@@ -11,7 +11,7 @@ To have a task wait for the copy operation to complete, simply depend on the `To
 
 ## Excludes and Includes
 
-It can be setup to exclude certain paths too:
+A copy can be setup to exclude certain paths too:
 
     var copiedDirectory = new Copy {
         FromPath = @"c:\from_path",
