@@ -1,4 +1,5 @@
 Bounce has the following tasks:
+
 * [[All|AllTask]] - one task to depend on several other tasks
 * CleanDirectory - creates a new empty directory in which to place output files
 * [[Copy|CopyTask]] - makes a copy of a file or directory
