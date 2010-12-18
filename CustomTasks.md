@@ -62,7 +62,7 @@ Bounce provides tasks with some help, in the form of an `IBounce` object. To get
 
 ## Logging
 
-To add log entries while executing a task, use the IBounce.Log property:
+To add log entries while executing a task, use the `IBounce.Log` property:
 
     public override void Build(IBounce bounce) {
         bounce.Log.Info("Building {0}", Description.Value);
@@ -70,7 +70,7 @@ To add log entries while executing a task, use the IBounce.Log property:
 
 ## Command Execution
 
-To call a command line from within a task, use the IBounce.ShellCommand property.
+To call a command line from within a task, use the `IBounce.ShellCommand` property.
 
     public override void Build(IBounce bounce) {
         bounce.ShellCommand.ExecuteAndExpectSuccess("cmd", "/c dir");
