@@ -14,4 +14,4 @@ Bounce has the following tasks:
 * WindowsService - creates a Windows Service on a given machine
 * ZipFile - creates a zip file from directory contents
 
-And of course, how to [[writing custom tasks|CustomTasks]].
+And of course, how to [[write custom tasks|CustomTasks]].
