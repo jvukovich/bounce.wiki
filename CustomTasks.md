@@ -1,6 +1,6 @@
 # Custom Tasks
 
-Writing custom tasks is very common and bounce is designed to make this easy.
+It's common to write custom tasks, so bounce is designed to make it easy.
 
 Bounce tasks have dependencies, not unlike other build systems, [[nant|http://nant.sourceforge.net/]], [[msbuild|http://msdn.microsoft.com/en-us/library/0k6kkbsd.aspx]], and [[rake|http://rake.rubyforge.org/]] all have this concept. Bounce however, allows tasks act on the results their dependencies. In effect, tasks can be thought of functions that take arguments, making them much more reusable and composable.
 
