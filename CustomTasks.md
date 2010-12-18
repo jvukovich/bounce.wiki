@@ -75,3 +75,7 @@ To call a command line from within a task, use the `IBounce.ShellCommand` proper
     public override void Build(IBounce bounce) {
         bounce.ShellCommand.ExecuteAndExpectSuccess("cmd", "/c dir");
     }
+
+## It's all just .Net
+
+Your Bounce tasks are just .Net code! There's nothing stopping you calling .Net setup code common to your project's test or production code. For example, its not uncommon to write tasks that refresh test database schemas using the very same NHibernate mappings built for production code. No interop headaches makes for a refreshing change.
