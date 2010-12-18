@@ -2,9 +2,9 @@
 
 It's common to write custom tasks, so bounce is designed to make it easy.
 
-Bounce tasks have dependencies, not unlike other build systems, [[nant|http://nant.sourceforge.net/]], [[msbuild|http://msdn.microsoft.com/en-us/library/0k6kkbsd.aspx]], and [[rake|http://rake.rubyforge.org/]] all have this concept. Bounce however, allows tasks act on the results their dependencies. In effect, tasks can be thought of functions that take arguments, making them much more reusable and composable.
+Bounce tasks have dependencies, not unlike other build systems, [[nant|http://nant.sourceforge.net/]], [[msbuild|http://msdn.microsoft.com/en-us/library/0k6kkbsd.aspx]], and [[rake|http://rake.rubyforge.org/]] all have this concept. Bounce however, allows tasks to act on the results their dependencies. In effect, tasks can be thought of functions that take arguments, making them much more reusable and composable.
 
-Lets take a simple hello world task, that takes a persons name and says hi:
+Lets make a simple hello world task. It takes a persons name and says hi:
 
     public class SimpleTask : Task {
         [Dependency]
@@ -30,16 +30,16 @@ And to invoke it, we need a Targets method:
         }
     }
 
-And a the following command:
+Let's build it:
 
 	> bounce build Simple
 	Building our simple task
 
-Lets examine what we did. The `Build` method gets called at build time, because we issued a `build` on the `bounce` command. If we issued a `clean`, we'd see the following:
+The `Build` method gets called at build time, because we issued a `build` on the `bounce` command. If we issued a `clean`, we'd see the following:
 
 	> bounce clean Simple
 	Cleaning our simple task
 
-The `[Dependency]` part indicates that this task _depends_ on another task that will provide the description. In this case, we're providing the description hard coded as a string. But we may want to provide this on the command line, or read it from a configuration file in another custom task. With `[Dependency]` Bounce knows that it needs to build the Description dependency before SimpleTask, without `[Dependency]`, it won't.
+Let's examine how this task works. The `[Dependency]` part indicates that this task _depends_ on another task to provide the description. In this case, we're providing the description hard coded as a string. But things are rarely so simple, we may want to fetch this description from a configuration file, or read it from a command line argument. With `[Dependency]` Bounce knows that it needs to build the Description dependency before SimpleTask, without `[Dependency]`, it won't.
 
-`Description` is a `Future<string>` because its value may not be known until the `Build` or `Clean` are invoked. Its _future_ value is a string.
+The `Description` is declared as a `Future<string>`. This is because its value may not be known until the `Build` or `Clean` are invoked. Its _future_ value is a string. This exposes, a tiny bit, the inner workings of bounce.
