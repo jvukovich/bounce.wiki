@@ -1,6 +1,6 @@
 # Custom Tasks
 
-It's common to write custom tasks, so bounce is designed to make it easy.
+It's common to write custom tasks, so Bounce is designed to make it easy.
 
 Bounce tasks have dependencies, not unlike other build systems, [[nant|http://nant.sourceforge.net/]], [[msbuild|http://msdn.microsoft.com/en-us/library/0k6kkbsd.aspx]], and [[rake|http://rake.rubyforge.org/]] all have this concept. Bounce however, allows tasks to act on the results their dependencies. In effect, tasks can be thought of functions that take arguments, making them much more reusable and composable.
 
@@ -42,4 +42,4 @@ The `Build` method gets called at build time, because we issued a `build` on the
 
 Let's examine how this task works. The `[Dependency]` part indicates that this task _depends_ on another task to provide the description. In this case, we're providing the description hard coded as a string. But things are rarely so simple, we may want to fetch this description from a configuration file, or read it from a command line argument. With `[Dependency]` Bounce knows that it needs to build the Description dependency before SimpleTask, without `[Dependency]`, it won't.
 
-The `Description` is declared as a `Future<string>`. This is because its value may not be known until the `Build` or `Clean` are invoked. Its _future_ value is a string. This exposes, a tiny bit, the inner workings of bounce.
+The `Description` is declared as a `Future<string>`. This is because its value may not be known until the `Build` or `Clean` are invoked. Its _future_ value is a string. This exposes, a tiny bit, the inner workings of Bounce.
