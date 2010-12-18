@@ -13,3 +13,5 @@ Bounce has the following tasks:
 * VisualStudioSolution - builds a VisualStudio solution
 * WindowsService - creates a Windows Service on a given machine
 * ZipFile - creates a zip file from directory contents
+
+And of course, how to [[writing custom tasks|CustomTasks]].
