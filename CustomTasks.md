@@ -42,7 +42,9 @@ The `Build` method gets called at build time, because we issued a `build` on the
 
 ## Dependencies
 
-Let's examine how this task works. The `[Dependency]` part indicates that this task _depends_ on another task to provide the description. In this case, we're providing the description hard coded as a string. But things are rarely so simple, we may want to fetch this description from a configuration file, or read it from a command line argument. With `[Dependency]` Bounce knows that it needs to build the Description dependency before SimpleTask, without `[Dependency]`, it won't.
+Let's examine how this task works. The `[Dependency]` part indicates that this task _depends_ on another task to provide the description. In this case, we're providing the description hard coded as a string. But things are rarely so simple, we may want to fetch this description from a configuration file, or read it from a command line argument.
+
+With `[Dependency]` Bounce knows that it needs to build the Description dependency before SimpleTask. Without `[Dependency]`, it won't.
 
 The `Description` is declared as a `Future<string>`. This is because its value may not be known until the dependency has been built, but it will be known when `SimpleTask`'s `Build` or `Clean` are invoked. Its _future_ value is a string. This exposes, a tiny bit, the inner workings of Bounce. In fact, _all_ dependencies must implement the interface `ITask`, some dependencies represent simple values, like our `Description` and can be declared with `Future<>`, others represent complex artefacts, like web sites or source control repositories.
 
