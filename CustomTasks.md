@@ -42,4 +42,32 @@ The `Build` method gets called at build time, because we issued a `build` on the
 
 Let's examine how this task works. The `[Dependency]` part indicates that this task _depends_ on another task to provide the description. In this case, we're providing the description hard coded as a string. But things are rarely so simple, we may want to fetch this description from a configuration file, or read it from a command line argument. With `[Dependency]` Bounce knows that it needs to build the Description dependency before SimpleTask, without `[Dependency]`, it won't.
 
-The `Description` is declared as a `Future<string>`. This is because its value may not be known until the dependency has been built, but it will be known when `SimpleTask`'s the `Build` or `Clean` are invoked. Its _future_ value is a string. This exposes, a tiny bit, the inner workings of Bounce. In fact, _all_ dependencies must implement the interface `ITask`, some dependencies represent simple values, like our `Description` and can be declared with `Future<>`, others represent complex artefacts, like web sites or source control repositories.
+The `Description` is declared as a `Future<string>`. This is because its value may not be known until the dependency has been built, but it will be known when `SimpleTask`'s `Build` or `Clean` are invoked. Its _future_ value is a string. This exposes, a tiny bit, the inner workings of Bounce. In fact, _all_ dependencies must implement the interface `ITask`, some dependencies represent simple values, like our `Description` and can be declared with `Future<>`, others represent complex artefacts, like web sites or source control repositories.
+
+## IBounce
+
+Bounce provides tasks with some help, in the form of an `IBounce` object. To get one of these, add an `IBounce` parameter to the `Build` or `Clean` overrides:
+
+    public override void Build(IBounce bounce) {
+        Console.WriteLine("Building {0}", Description.Value);
+    }
+
+    public override void Clean(IBounce bounce) {
+        Console.WriteLine("Cleaning {0}", Description.Value);
+    }
+
+## Logging
+
+To add log entries while executing a task, use the IBounce.Log property:
+
+    public override void Build(IBounce bounce) {
+        bounce.Log.Info("Building {0}", Description.Value);
+    }
+
+## Command Execution
+
+To call a command line from within a task, use the IBounce.ShellCommand property.
+
+    public override void Build(IBounce bounce) {
+        bounce.ShellCommand.ExecuteAndExpectSuccess("cmd", "/c dir");
+    }
