@@ -21,4 +21,4 @@ For example, lets say we have several deployment environments, a dev box, systes
     var installedWebSites = webSiteHosts.SelectTasks(host => new Iis6WebSite {Machine = host, ...});
 ```
 
-Using `SelectTasks` maps a list of input items, to a list of tasks. In this case, a list of web server names to a list of IIS website tasks.
+Using `SelectTasks` maps a list of input items to a list of tasks. In this case, a list of web server names to a list of IIS website tasks.
