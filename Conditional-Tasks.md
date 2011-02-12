@@ -5,10 +5,10 @@ For example, lets say we have a solution, some unit tests and some acceptance te
 ```csharp
     var build = new VisualStudioSolution {};
 
-    var runUnitTests = parameters.Default("unitTests", true);
+    Future<bool> runUnitTests = parameters.Default("unitTests", true);
     var unitTests = new NUnitTests {};
 
-    var runAcceptanceTests = parameters.Default("acceptTests", true);
+    Future<bool> runAcceptanceTests = parameters.Default("acceptTests", true);
     var acceptanceTests = new NUnitTests {};
 
     var continuousIntegration = new All(
@@ -17,3 +17,5 @@ For example, lets say we have a solution, some unit tests and some acceptance te
         runAcceptanceTests.IfTrue(acceptanceTests)
     );
 ```
+
+Any `Future<bool>` can use the `IfTrue` and `IfFalse` extension methods. They both take an `ITask`, which, depending on the value of the condition will be executed or not.
