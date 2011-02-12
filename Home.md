@@ -1,4 +1,6 @@
-Bounce has the following tasks:
+# Tasks
+
+Bounce has the following built in tasks:
 
 * [[All|AllTask]] - one task to depend on several other tasks
 * CleanDirectory - creates a new empty directory in which to place output files
@@ -14,6 +16,10 @@ Bounce has the following tasks:
 * WindowsService - creates a Windows Service on a given machine
 * ZipFile - creates a zip file from directory contents
 
+## Custom Tasks
+How to [[write custom tasks|CustomTasks]].
+
+## Build Scripts
 Conditionally running tasks with [[IfTrue and IfFalse|ConditionalTasks]]
 
-And of course, how to [[write custom tasks|CustomTasks]].
+Declaring one or more tasks to run based on configuration with [[SelectTasks|MultiTasks]]
