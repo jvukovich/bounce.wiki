@@ -32,7 +32,7 @@ A copy can be setup to exclude certain paths too:
     var copiedDirectory = new Copy {
         FromPath = @"c:\from_path",
         ToPath = @"c:\to_path",
-        Excludes = new [] {@"**\.svn\"}
+        Excludes = new [] {@"**\.svn\\"}
     };
 ```
 
