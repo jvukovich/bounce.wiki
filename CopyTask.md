@@ -3,7 +3,10 @@
 The copy task can be used to copy files or directories.
 
 ```csharp
-    var copiedDirectory = new Copy { FromPath = @"c:\from_path", ToPath = @"c:\to_path" };
+    var copiedDirectory = new Copy {
+        FromPath = @"c:\from_path",
+        ToPath = @"c:\to_path"
+    };
 ```
 
 ## Depending on a Copy
@@ -11,8 +14,14 @@ The copy task can be used to copy files or directories.
 To have a task wait for the copy operation to complete, simply depend on the `ToPath` of the copy.
 
 ```csharp
-    var copiedDirectory = new Copy { FromPath = @"c:\development\websites\mywebsite", ToPath = @"c:\websites\mywebsite" };
-    var webSite = new Iis6WebSite { Directory = copiedDirectory.ToPath, ... };
+    var copiedDirectory = new Copy {
+        FromPath = @"c:\development\websites\mywebsite",
+        ToPath = @"c:\websites\mywebsite"
+    };
+    var webSite = new Iis6WebSite {
+        Directory = copiedDirectory.ToPath,
+        ...
+    };
 ```
 
 ## Excludes and Includes
