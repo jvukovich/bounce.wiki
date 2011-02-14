@@ -4,7 +4,7 @@ It's common to write custom tasks, so Bounce is designed to make it easy.
 
 Bounce tasks have dependencies, not unlike other build systems; [[nant|http://nant.sourceforge.net/]], [[msbuild|http://msdn.microsoft.com/en-us/library/0k6kkbsd.aspx]], and [[rake|http://rake.rubyforge.org/]] all have this concept. Bounce however, allows tasks to act on the results their dependencies. In effect, tasks can be thought of functions that take arguments, making them much more reusable and composable.
 
-Lets make a simple hello world task. It takes a persons name and says hi:
+Lets make a simple hello world task. Tasks have two methods, `Build()` and `Clean()`, this one just prints out a description of itself:
 
     public class SimpleTask : Task {
         [Dependency]
