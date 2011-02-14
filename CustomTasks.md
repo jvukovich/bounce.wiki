@@ -8,7 +8,7 @@ Lets make a simple hello world task. Tasks have two methods, `Build()` and `Clea
 
     public class SimpleTask : Task {
         [Dependency]
-        public Future<string> Description;
+        public Task<string> Description;
 
         public override void Build() {
             Console.WriteLine("Building {0}", Description.Value);
@@ -46,7 +46,7 @@ Let's examine how this task works. The `[Dependency]` part indicates that this t
 
 With `[Dependency]` Bounce knows that it needs to build the Description dependency before SimpleTask. Without `[Dependency]`, it won't.
 
-The `Description` is declared as a `Future<string>`. This is because its value may not be known until the dependency has been built, but it will be known when `SimpleTask`'s `Build` or `Clean` are invoked. Its _future_ value is a string. This exposes, a tiny bit, the inner workings of Bounce. In fact, _all_ dependencies must implement the interface `ITask`, some dependencies represent simple values, like our `Description` and can be declared with `Future<>`, others represent complex artefacts, like web sites or source control repositories.
+The `Description` is declared as a `Task<string>`. This is because it's a task to calculate the value of, in this case, the description. It's worth noting that the value may not be known until the dependency has been built, but it will be known when `SimpleTask`'s `Build` or `Clean` are invoked. Its essentially a future. This exposes, a tiny bit, the inner workings of Bounce. In fact, _all_ dependencies must implement the interface `ITask`, some dependencies represent simple values, like our `Description` and can be declared with `Task<>`, others represent complex artefacts, like web sites or source control repositories.
 
 ## IBounce
 
