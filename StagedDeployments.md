@@ -50,3 +50,46 @@ Here's an example. It compiles a website into the package, under the directory `
 
         return targets.Targets;
     }
+
+That's an easy example, but it won't do for remote deployment using tools such as PsExec. For that, you need to set the `InvokeRemoteDeploy` property. Here, we'll use the `CopyToAndInvokeOnMachines` extension method and implement the IRemoteBounceFactory interface:
+
+    [Targets]
+    public static object GetTargets(IParameters parameters)
+    {
+        var stage = parameters.Default("stage", "packageDeploy");
+
+        var solution = new VisualStudioSolution {SolutionPath = "Solution.sln"};
+
+        var machines = new[] {
+            new DeployMachine {
+                LocalPath = @"c:\Deployments",
+                Machine = "liveserver1",
+                RemotePath = @"\\liveserver1\Deployments"
+            },
+            new DeployMachine {
+                LocalPath = @"c:\Deployments",
+                Machine = "liveserver2",
+                RemotePath = @"\\liveserver2\Deployments"
+            }
+        };
+
+        var targets = new StagedDeployTargetBuilder(stage);
+        var website = targets.CreateTarget("WebSite");
+
+        website.Package = new Copy {
+            FromPath = solution.Projects["WebSite"].ProjectDirectory,
+            ToPath = new CleanDirectory {Path = "package"}.Path.SubPath("WebSite")
+        }.ToPath;
+
+        website.InvokeRemoteDeploy = website.CopyToAndInvokeOnMachines(machines, new PsExecBounceFactory());
+
+        website.Deploy = package => new Iis7WebSite {
+            Directory = new Copy {
+                FromPath = package.SubPath("WebSite"),
+                ToPath = @"C:\Sites\WebSite"
+            }.ToPath,
+            Name = "WebSite"
+        };
+
+        return targets.Targets;
+    }
