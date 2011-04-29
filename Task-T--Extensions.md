@@ -2,18 +2,26 @@
 
     Task<string> path = ...;
 
-    var someValue = path.WhenBuilt(() => someValue);
+    var valueTask = path.WhenBuilt(() => value);
 
-This creates a Task<T> that returns `someValue` _after_ `path` has been built.
+Returns a `Task<T>` that evaluates and returns `value`, but is dependent on `path`. So you could access `path.Value` in the lambda if you wanted. Or, because this is often the case:
 
-    var subPath = path.WhenBuilt(p => Path.Combine(p, "SubPath"));
+    var parentPath = path.WhenBuilt(p => Path.GetDirectoryName(p));
 
-This is similar to the first `WhenBuilt`, except it passes the value of `path` to the lambda. And actually, this expression is used so often in build scrips that it has its own extension:
+This is similar to the first `WhenBuilt`, except it passes the evaluated `path.Value` to the lambda.
 
     var subPath = path.SubPath("SubPath");
 
-For dependencies
+Working with paths is a common use case in build scripts, so `.SubPath()` is basically equivalent to:
+
+    var subPath = path.WhenBuilt(p => Path.Combine(p, "SubPath"));
+
+For dependencies:
 
     var c = a.WithDependencyOn(b);
 
-This returns a copy of `a` that depends on `b`. (`a` and `c` are _not_ the same here.)
+This returns a copy of `a` that has the same value, but depends on `b`. Note: the task `a` is unchanged here, only `c` is dependent upon `b` (and, crucially `a` too) so just doing this won't work:
+
+    a.WithDependencyOn(b);
+
+    var dependsOnA = a;
