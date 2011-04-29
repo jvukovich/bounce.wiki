@@ -51,7 +51,7 @@ Here's an example. It compiles a website into the package, under the directory `
         return targets.Targets;
     }
 
-That's an easy example, but it won't do for remote deployment using tools such as PsExec. For that, you need to set the `InvokeRemoteDeploy` property. Here, we'll use the `CopyToAndInvokeOnMachines` extension method and implement the IRemoteBounceFactory interface:
+That's an easy example, but it won't do for remote deployment using tools such as [PsExec](http://technet.microsoft.com/en-us/sysinternals/bb897553). For that, you need to set the `InvokeRemoteDeploy` property. Here, we'll use the `CopyToAndInvokeOnMachines` extension method and implement the IRemoteBounceFactory interface:
 
     [Targets]
     public static object GetTargets(IParameters parameters)
