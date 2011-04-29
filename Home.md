@@ -22,6 +22,8 @@ How to [[write custom tasks|CustomTasks]].
 ## Build Scripts
 Conditionally running tasks with [[IfTrue and IfFalse|ConditionalTasks]]
 
+Extension methods to Task<T>: [[TaskTExtensions]]
+
 Declaring one or more tasks to run based on configuration with [[SelectTasks|MultiTasks]]
 
 Working in multi-stage deployment environments - creating deployment packages, deploying on remote machines, see: [[Staged Deployments|StagedDeployments]]
