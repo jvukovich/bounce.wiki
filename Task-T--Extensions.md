@@ -12,6 +12,8 @@ This is similar to the first `WhenBuilt`, except it passes the value of `path` t
 
     var subPath = path.SubPath("SubPath");
 
+For dependencies
+
     var c = a.WithDependencyOn(b);
 
 This returns a copy of `a` that depends on `b`. (`a` and `c` are _not_ the same here.)
