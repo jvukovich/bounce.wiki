@@ -1,9 +1,52 @@
 # Staged Deployments
 
-Many organisations have a release team, who are responsible for deploying code into production. This represents a two phase process: build a release package, then release it.
+Many organisations have a release team who are responsible for managing production environments. In these organisations developers first prepare a package, give it to this release team, who then deploy the software into the staging or production environments.
 
-These sorts of deployments are quite possible in Bounce, and can be easy to implement using [StagedDeployTargets](https://github.com/refractalize/bounce/blob/remote_bounce_redux/Bounce.Framework/StagedDeployTargets.cs). The idea is that bounce splits the deployment of your targets into different stages that are executed at different times. The stage is selected with the `/stage` argument to `bounce.exe`:
+To make this easy, Bounce provides [StagedDeployTargetBuilder](https://github.com/refractalize/bounce/blob/remote_bounce_redux/Bounce.Framework/StagedDeployTargetBuilder.cs). In this, Bounce defines four stages to a deployment:
 
-    bounce WebSite /stage:deploy
+* `Package` - compiles and builds the package for release
+* `PrepareDeploy` (optional) - prepares the package for deployment, run before InvokeRemoteDeploy and Deploy
+* `InvokeRemoteDeploy` - remotely invokes Bounce on the host machine or machines
+    This can be done with the `StagedDeployTarget` extension method `CopyToAndInvokeOnMachines`
+* `Deploy` - makes the deployment on the host machine
 
-(more to come...)
+The stages can be invoked using the Bounce parameter passed to the `StagedDeployTargetBuilder`, by convension called `stage`:
+
+    bounce build WebSite /stage:package
+
+The stage parameter can have the following values, and will invoke one or more stages in turn:
+
+* `package` - invokes `Package`
+* `invokeRemoteDeploy` - invokes `PrepareDeploy`, `InvokeRemoteDeploy`, which in turn should remotely invoke Bounce with `/stage:remoteDeploy`
+* `remoteDeploy` - invokes `Deploy` only - really only invoked by InvokeRemoteDeploy
+* `packageDeploy` - invokes `Package`, `PrepareDeploy` then `Deploy` all on the same machine (useful for dev testing)
+* `deploy` - invokes `PrepareDeploy`, `Deploy`
+* `packageInvokeRemoteDeploy` - invokes `Package`, `PrepareDeploy`, `InvokeRemoteDeploy`, which in turn should remotely invoke Bounce with `/stage:remoteDeploy`
+
+Here's an example. It compiles a website into the package, under the directory `WebSite`. For Deployment, it copies the website from the package (again, from the sub directory `WebSite`) into the hosting location `c:\Sites` and installs the web site into IIS.
+
+    [Targets]
+    public static object GetTargets(IParameters parameters)
+    {
+        var stage = parameters.Default("stage", "packageDeploy");
+
+        var solution = new VisualStudioSolution {SolutionPath = "Solution.sln"};
+
+        var targets = new StagedDeployTargetBuilder(stage);
+        var website = targets.CreateTarget("WebSite");
+
+        website.Package = new Copy {
+            FromPath = solution.Projects["WebSite"].ProjectDirectory,
+            ToPath = new CleanDirectory {Path = "package"}.Path.SubPath("WebSite")
+        }.ToPath;
+
+        website.Deploy = package => new Iis7WebSite {
+            Directory = new Copy {
+                FromPath = package.SubPath("WebSite"),
+                ToPath = @"C:\Sites\WebSite"
+            }.ToPath,
+            Name = "WebSite"
+        };
+
+        return targets.Targets;
+    }
