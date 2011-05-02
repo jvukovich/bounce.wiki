@@ -63,3 +63,11 @@ There are plenty of extension methods to `ITask` and `Task<T>` that you can use 
 ## Multi-Stage Deployments
 
 For organisations that have a release team, the development team will need to build a release package that is invoked by the release team to get onto staging or production environments. See [[Staged Deployments|StagedDeployments]] for details.
+
+## Building the Targets.dll
+
+A notorious chicken and egg problem: `Targets.dll` is built from source code in your Visual Studio solution, but what builds the Visual Studio solution? If `Targets.dll` is the "build script", should you check it into source control?
+
+To answer those questions, Bounce can execute a script to build the build script. The script is called `Bounce\beforebounce.*`, usually a `.bat` file will do. This batch file will run MSBuild just enough to deliver the `Targets.dll`, which can do the rest of the build or deployment.
+
+This means that you only need to check in the `beforebounce.*` script. On your build server, just invoke Bounce normally, specifying the usual targets and parameters.
