@@ -19,11 +19,47 @@ Bounce has the following built in tasks:
 ## Custom Tasks
 How to [[write custom tasks|CustomTasks]].
 
-## Build Scripts
-Conditionally running tasks with [[IfTrue and IfFalse|ConditionalTasks]]
+## Writing Build Scripts
 
-Extension methods to `Task<T>`: [[TaskExtensionMethods]]
+Build scripts in Bounce are written into a static method that returns a list of targets. Those targets can be built or cleaned from the command line. The static method is identified by Bounce because it has the `[Bounce.Framework.Targets]` attribute.
 
-Declaring one or more tasks to run based on configuration with [[SelectTasks|MultiTasks]]
+    public class BounceTargets {
+        [Targets]
+        public static object Targets () {
+            return ...;
+        }
+    }
 
-Working in multi-stage deployment environments - creating deployment packages, deploying on remote machines, see: [[Staged Deployments|StagedDeployments]]
+The method can return an anonymous object, with the field names being the target names and the field values being the tasks.
+
+    return {
+        WebSite = new Iis7WebSite { ... },
+        Tests = new NUnitTests { ... },
+    };
+
+The method can also return an `IDictionary<string, ITask>`, with an entry for each target, the key being the target's name, the value being the task to build for that target. 
+
+    Dictionary<string, ITask> targets = new Dictionary<string, ITask> ();
+    targets["WebSite"] = new Iis7WebSite { ... };
+    targets["Tests"] = new NUnitTests { ... };
+    return targets;
+
+The `IDictionary` form allows targets to be built up dynamically.
+
+The `[Targets]` method itself just builds up the dependency graph of tasks. It doesn't actually execute the tasks - with this in mind, you can imagine a Bounce script having two distinct phases: building the graph and invoking it. When building the graph, you won't have direct access to any values of the tasks, they will only be present when the graph is invoked. For example, the following code will _not_ work:
+
+    Task<string> somePath = ...;
+    Console.WriteLine(somePath.Value);
+
+This is because the value of `somePath` isn't available until the graph is invoked. And more to the point, the value of `somePath` won't actually be evaluated unless it is depended upon by a target that is being built or cleaned. Its important to remember that all tasks are lazily invoked, that is, they won't be invoked unless a target actually depends on them. Instead of using `Console.WriteLine` we can use the `LogDebug` extension method:
+
+    Task<string> somePath = ...;
+    Task<string> loggedSomePath = somePath.LogDebug("some path");
+
+This returns a new task that, when invoked simply logs the value of itself. It too must be depended upon to be invoked.
+
+There are plenty of extension methods to `ITask` and `Task<T>` that you can use to help you write build scripts, they're all listed [[here|TaskExtensionMethods]].
+
+## Multi-Stage Deployments
+
+For organisations that have a release team, the development team will need to build a release package that is invoked by the release team to get onto staging or production environments. See [[Staged Deployments|StagedDeployments]] for details.
