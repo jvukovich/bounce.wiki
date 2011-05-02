@@ -75,6 +75,19 @@ Like `.SelectTasks`, but allows you to return zero or more tasks per item in the
 
 This only copies to destinations on the C drive.
 
+## Task\<T\>.SelectTask
+
+Returns an `ITask` as a result of a lambda based on the value of the `Task<T>`:
+
+    Task<string> compileBeforeDeploy = parameter.Default("compileBeforeDeploy", true);
+    ITask binaries = compileBeforeDeploy.SelectTask(compile => {
+        if (compile) {
+            return new Copy {FromPath = project.OutputDirectory, ToPath = "output"};
+        } else {
+            return (Task<string>) "output";
+        }
+    });
+
 ## Task\<bool\>.IfTrue and Task\<bool\>.IfFalse
 
 Conditionally depend on a task if the `Task<bool>` is either true of false:
