@@ -47,8 +47,27 @@ This returns a copy of `a` that has the same value, but depends on `b`. Note: th
 
 ## Task\<IEnumerable\<T\>\>.SelectTasks
 
-Map an array of `Task<T>` into an array of tasks.
+Map an array of `Task<T>` into an array of tasks. Here we take a source directory and copy it to several destination directories:
 
     Task<string> sourceDirectory = ...;
     Task<IEnumerable<string>> destinationDirectories = ...;
-    
+    Task<IEnumerable<Copy>> copiedDirectories = destinationDirectories.SelectTasks(
+        dest => new Copy { FromPath = sourceDirectory, ToPath = dest }
+    );
+
+It takes a lambda that maps each item of the enumeration into an `ITask`.
+
+## Task\<bool\>.IfTrue && Task\<bool\>.IfFalse
+
+Conditionally depend on a task if the `Task<bool>` is either true of false:
+
+    Task<bool> runUnitTests = parameters.Default("runUnitTests", true);
+    NUnitTests unitTests = new NUnitTests {...};
+    ITask optionalUnitTests = runUnitTests.IfTrue(unitTests);
+
+Or, if you prefer it the other way round:
+
+    Task<bool> runUnitTests = parameters.Default("skipUnitTests", false);
+    NUnitTests unitTests = new NUnitTests {...};
+    ITask optionalUnitTests = runUnitTests.IfFalse(unitTests);
+
