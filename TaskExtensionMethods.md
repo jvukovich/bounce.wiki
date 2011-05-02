@@ -44,3 +44,11 @@ This returns a copy of `a` that has the same value, but depends on `b`. Note: th
     a.WithDependencyOn(b);
 
     var dependsOnA = a;
+
+## Task\<IEnumerable\<T\>\>.SelectTasks
+
+Map an array of `Task<T>` into an array of tasks.
+
+    Task<string> sourceDirectory = ...;
+    Task<IEnumerable<string>> destinationDirectories = ...;
+    
