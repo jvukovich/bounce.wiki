@@ -1,8 +1,12 @@
+## ITask.WhenBuilt
+
 `Task<T>` has some special extension methods that can make them easier to work with.
 
     Task<string> path = ...;
 
     var valueTask = path.WhenBuilt(() => value);
+
+## Task<T>.WhenBuilt
 
 Returns a `Task<T>` that evaluates and returns `value`, but is dependent on `path`. So you could access `path.Value` in the lambda if you wanted. Or, because this is often the case:
 
@@ -10,13 +14,15 @@ Returns a `Task<T>` that evaluates and returns `value`, but is dependent on `pat
 
 This is similar to the first `WhenBuilt`, except it passes the evaluated `path.Value` to the lambda.
 
+## Task<string>.SubPath
+
     var subPath = path.SubPath("SubPath");
 
 Working with paths is a common use case in build scripts, so `.SubPath()` is basically equivalent to:
 
     var subPath = path.WhenBuilt(p => Path.Combine(p, "SubPath"));
 
-For dependencies:
+## Task<T>.WithDependencyOn
 
     var c = a.WithDependencyOn(b);
 
