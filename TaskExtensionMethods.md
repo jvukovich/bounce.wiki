@@ -1,3 +1,5 @@
+# Task Extension Methods
+
 ## ITask.WhenBuilt
 
 `ITask.WhenBuilt()` returns a new `Task<T>` that is dependent on the task, who's value is the result of a lambda. In this example, we create a Task<string>, who's value will be `c:\deployments` and is dependent on both `task1` and `task2`:
