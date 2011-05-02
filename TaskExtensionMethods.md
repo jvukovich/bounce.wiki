@@ -57,7 +57,25 @@ Map an array of `Task<T>` into an array of tasks. Here we take a source director
 
 It takes a lambda that maps each item of the enumeration into an `ITask`.
 
-## Task\<bool\>.IfTrue && Task\<bool\>.IfFalse
+## Task\<IEnumerable\<T\>\>.SelectManyTasks
+
+Like `.SelectTasks`, but allows you to return zero or more tasks per item in the input array. Useful if you want to skip certain items, or return more than one task each:
+
+    Task<string> sourceDirectory = ...;
+    Task<IEnumerable<string>> destinationDirectories = ...;
+    Task<IEnumerable<Copy>> copiedDirectories = destinationDirectories.SelectManyTasks(
+        dest => {
+            if (dest.StartsWith(@"C:\")) {
+                return new [] {new Copy { FromPath = sourceDirectory, ToPath = dest }};
+            } else {
+                return new ITask [0];
+            }
+        }
+    );
+
+This only copies to destinations on the C drive.
+
+## Task\<bool\>.IfTrue and Task\<bool\>.IfFalse
 
 Conditionally depend on a task if the `Task<bool>` is either true of false:
 
@@ -70,4 +88,3 @@ Or, if you prefer it the other way round:
     Task<bool> runUnitTests = parameters.Default("skipUnitTests", false);
     NUnitTests unitTests = new NUnitTests {...};
     ITask optionalUnitTests = runUnitTests.IfFalse(unitTests);
-
