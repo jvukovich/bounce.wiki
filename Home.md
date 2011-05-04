@@ -71,3 +71,13 @@ A notorious chicken and egg problem: `Targets.dll` is built from source code in 
 To answer those questions, Bounce can execute a script to build the build script. The script is called `Bounce\beforebounce.*`, usually a `.bat` file will do. This batch file will run MSBuild just enough to deliver the `Targets.dll`, which can do the rest of the build or deployment.
 
 This means that you only need to check in the `beforebounce.*` script. On your build server, just invoke Bounce normally, specifying the usual targets and parameters.
+
+## TeamCity Integration
+
+Bounce supports TeamCity. And if you're running NUnit tests in your Bounce script, it will export them so they'll be picked up by TeamCity.
+
+To get Bounce to run in TeamCity, follow these steps:
+1. Go to the "Build Runner" tab of the TeamCity project.
+2. Select the "Command Line" build runner.
+3. Enter the path to `bounce.exe` in the "Command executable" field.
+4. Enter the Bounce arguments to build your targets, but also specify `/logformat:teamcity`. This will give TeamCity all the information it needs to report your builds progress and status.
