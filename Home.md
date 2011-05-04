@@ -77,7 +77,10 @@ This means that you only need to check in the `beforebounce.*` script. On your b
 Bounce supports TeamCity. And if you're running NUnit tests in your Bounce script, it will export them so they'll be picked up by TeamCity.
 
 To get Bounce to run in TeamCity, follow these steps:
+
 1. Go to the "Build Runner" tab of the TeamCity project.
 2. Select the "Command Line" build runner.
 3. Enter the path to `bounce.exe` in the "Command executable" field.
 4. Enter the Bounce arguments to build your targets, but also specify `/logformat:teamcity`. This will give TeamCity all the information it needs to report your builds progress and status.
+
+(You won't need to select an option for "Import data from XML", this is all handled by the TeamCity log formatter.)
