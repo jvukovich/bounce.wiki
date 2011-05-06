@@ -32,7 +32,7 @@ For cleaning:
 
     bounce clean Target1 Target2 ...
 
-Parameters take the form: `/parameterName:value`.
+Parameters take the form: `/parameterName:value` or `/parameterName value`.
 
 Built-in parameters:
 
