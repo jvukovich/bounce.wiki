@@ -102,9 +102,9 @@ Or, if you prefer it the other way round:
     NUnitTests unitTests = new NUnitTests {...};
     ITask optionalUnitTests = runUnitTests.IfFalse(unitTests);
 
-## Task\<string\>.Switch()
+## Task\<T\>.Switch()
 
-The switch is akin to the `switch` statement in C#. The condition is a string, usually taken from a command line parameter, and different tasks can be queued depending on the value of that condition:
+`Switch()` is akin to the `switch` statement in C#. The condition is a `Task<T>`, usually taken from a command line parameter, and different tasks can be queued depending on the value of that condition:
 
     Task<string> env = parameters.Default("env", "local");
     var deploy = env.Switch();
@@ -117,3 +117,8 @@ The switch is akin to the `switch` statement in C#. The condition is a string, u
     return {
         Deploy = deploy
     };
+
+A short hand form is also available, and accepts up to 3 cases:
+
+    var copiedOutputDirectory = new Copy { FromPath = outputDirectory, ToPath = liveServer };
+    var deploy = env.Switch("local", outputDirectory, "live", copiedOutputDirectory);
