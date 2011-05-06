@@ -122,3 +122,10 @@ A short hand form is also available, and accepts up to 3 cases:
 
     var copiedOutputDirectory = new Copy { FromPath = outputDirectory, ToPath = liveServer };
     var deploy = env.Switch("local", outputDirectory, "live", copiedOutputDirectory);
+
+## Task\<T\>.LogDebug and Task\<T\>.LogInfo
+
+It's useful to see what values are when the task graph executes. LogDebug and LogInfo can be used to output the value of a `Task<T>`, along with a message that will help you identify it on the output.
+
+    Task<string> path = ...
+    var loggedPath = path.LogInfo("path");
