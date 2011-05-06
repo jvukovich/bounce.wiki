@@ -101,3 +101,19 @@ Or, if you prefer it the other way round:
     Task<bool> runUnitTests = parameters.Default("skipUnitTests", false);
     NUnitTests unitTests = new NUnitTests {...};
     ITask optionalUnitTests = runUnitTests.IfFalse(unitTests);
+
+## Task\<string\>.Switch()
+
+The switch is akin to the `switch` statement in C#. The condition is a string, usually taken from a command line parameter, and different tasks can be queued depending on the value of that condition:
+
+    Task<string> env = parameters.Default("env", "local");
+    var deploy = env.Switch();
+    
+    var liveServer = "\\liveserver\deployments";
+    var outputDirectory = solution.Projects["MyApp"].OutputDirectory;
+    deploy["local"] = outputDirectory;
+    deploy["live"] = new Copy { FromPath = outputDirectory, ToPath = liveServer };
+
+    return {
+        Deploy = deploy
+    };
