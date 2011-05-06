@@ -19,6 +19,28 @@ Bounce has the following built in tasks:
 ## Custom Tasks
 How to [[write custom tasks|CustomTasks]].
 
+## Command Line
+
+Bounce has the following synopsis:
+
+For building:
+
+    bounce build Target1 Target2 ...
+    bounce Target1 Target2 ...
+
+For cleaning:
+
+    bounce clean Target1 Target2 ...
+
+Parameters take the form: `/parameterName:value`.
+
+Built-in parameters:
+
+* `loglevel`: the level of logging, one of `error` `warning` `info` `debug`, default: `info`
+* `logformat`: the output format of the log, one of `default` `teamcity`, default: `default`
+* `command-output`: if `true`, shows all output of sub commands, default: `false`
+* `logfile`: name of a file to write all logs (including errors), default: standard out & standard error.
+
 ## Writing Build Scripts
 
 Build scripts in Bounce are written into a static method that returns a list of targets. Those targets can be built or cleaned from the command line. The static method is identified by Bounce because it has the `[Bounce.Framework.Targets]` attribute.
