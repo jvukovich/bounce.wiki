@@ -80,6 +80,8 @@ This is because the value of `somePath` isn't available until the graph is invok
 
 This returns a new task that, when invoked simply logs the value of itself. It too must be depended upon to be invoked.
 
+## ITask & Task\<T\> Extensions
+
 There are plenty of extension methods to `ITask` and `Task<T>` that you can use to help you write build scripts, they're all listed [[here|TaskExtensionMethods]].
 
 ## Multi-Stage Deployments
