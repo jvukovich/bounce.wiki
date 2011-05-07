@@ -14,7 +14,7 @@ And to use the builder, we instantiate it like this:
 
     var webSite = new Builder<WebSiteConfig>();
 
-This gives a WebSiteConfig builder, but we need some methods to set properties on the WebSiteConfig, we do that by writing extension methods on Builder<WebSiteConfig>:
+This gives a `WebSiteConfig` builder, but we need some methods to set properties on the `WebSiteConfig`, we do that by writing extension methods on `Builder<WebSiteConfig>`:
 
     static class WebSiteConfigBuilderExtensions {
         public static IBuilder<WebSiteConfig> WithName(this IBuilder<WebSiteConfig> b, string name) {
