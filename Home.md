@@ -111,4 +111,4 @@ To get Bounce to run in TeamCity, follow these steps:
 
 ## Environment Configuration
 
-Often builds will contain an `env` parameter that tells the build script which environment to deploy its targets. The parameter will be used to select the machines and settings that will be used in the deployment. But the proliferation of settings for each environment can quickly become unwieldy - so Bounce provides the `Builder<T>` class to help.
+Often builds will contain an `env` parameter that tells the build script which environment to deploy its targets. The parameter will be used to select the machines and settings that will be used in the deployment. But the proliferation of settings for each environment can quickly become unwieldy - so Bounce provides the `Builder<T>` class to help. [[Here's how|ConfigBuilder]].
