@@ -108,3 +108,7 @@ To get Bounce to run in TeamCity, follow these steps:
 4. Enter the Bounce arguments to build your targets, but also specify `/logformat:teamcity`. This will give TeamCity all the information it needs to report your builds progress and status.
 
 (You won't need to select an option for "Import data from XML", this is all handled by the TeamCity log formatter.)
+
+## Environment Configuration
+
+Often builds will contain an `env` parameter that tells the build script which environment to deploy its targets. The parameter will be used to select the machines and settings that will be used in the deployment. But the proliferation of settings for each environment can quickly become unwieldy - so Bounce provides the `Builder<T>` class to help.
