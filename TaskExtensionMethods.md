@@ -47,7 +47,7 @@ This returns a copy of `a` that has the same value, but depends on `b`. Note: th
 
 ## Task\<IEnumerable\<T\>\>.SelectTasks
 
-Map an array of `Task<T>` into an array of tasks. Here we take a source directory and copy it to several destination directories:
+Map an array of items into an array of tasks. Here we take a source directory and copy it to several destination directories:
 
     Task<string> sourceDirectory = ...;
     Task<IEnumerable<string>> destinationDirectories = ...;
@@ -74,6 +74,14 @@ Like `.SelectTasks`, but allows you to return zero or more tasks per item in the
     );
 
 This only copies to destinations on the C drive.
+
+## Task\<IEnumerable\<T\>\>.Select
+
+Exactly the same as `IEnumerable\<T\>.Select()`, only it works for `Task\<IEnumerable\<T\>\>`s.
+
+## Task\<IEnumerable\<T\>\>.Where
+
+Exactly the same as `IEnumerable\<T\>.Where()`, only it works for `Task\<IEnumerable\<T\>\>`s.
 
 ## Task\<T\>.SelectTask
 
