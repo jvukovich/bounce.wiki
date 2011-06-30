@@ -77,11 +77,11 @@ This only copies to destinations on the C drive.
 
 ## Task\<IEnumerable\<T\>\>.Select
 
-Exactly the same as `IEnumerable\<T\>.Select()`, only it works for `Task\<IEnumerable\<T\>\>`s.
+Exactly the same as `IEnumerable<T>.Select()`, only it works for `Task<IEnumerable<T>>`s.
 
 ## Task\<IEnumerable\<T\>\>.Where
 
-Exactly the same as `IEnumerable\<T\>.Where()`, only it works for `Task\<IEnumerable\<T\>\>`s.
+Exactly the same as `IEnumerable<T>.Where()`, only it works for `Task<IEnumerable<T>>`s.
 
 ## Task\<T\>.SelectTask
 
